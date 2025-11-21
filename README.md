@@ -4,12 +4,12 @@ Plataforma con backend en Python y frontend en React para un agente inteligente 
 
 ---
 
-## 🚀 Descripción
+## Descripción
 Arcane-IA es un prototipo académico que combina NLP, RAG y una interfaz web tipo chat para asistir en temas de programación, redes, ciberseguridad y más.
 
 ---
 
-## 🧠 Funcionalidades
+## Funcionalidades
 
 ### Backend (Python)
 - Procesa lenguaje natural.
@@ -31,13 +31,13 @@ Arcane-IA es un prototipo académico que combina NLP, RAG y una interfaz web tip
 
 ---
 
-## 🛠️ Tecnologías
+## Tecnologías
 - **Python**
 - **React**
 - **NLP + RAG**
 - **APIs de IA (Groq)**
 
-- ## 📁 Estructura del proyecto
+- ## Estructura del proyecto
 - 
 
 Arcane-IA/
@@ -55,7 +55,7 @@ Arcane-IA/
 
 ---
 
-## 👥 Autores
+## Autores
 - Saúl Mescco  
 - Jhoel Yovani Ticona Erquinigo
 
