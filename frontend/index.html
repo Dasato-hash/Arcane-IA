@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arcane-IA</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #0d0d0f;
+        color: white;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 800px;
+    }
+
+    h1 {
+        font-size: 38px;
+        text-align: center;
+        color: #7f5af0;
+        margin-bottom: 5px;
+    }
+
+    p {
+        text-align: center;
+        color: #a3a3a3;
+        margin-bottom: 30px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 120px;
+        padding: 15px;
+        border-radius: 12px;
+        border: none;
+        resize: none;
+        font-size: 16px;
+        background: #1a1a1d;
+        color: white;
+        outline: none;
+        box-shadow: 0 0 8px #7f5af030;
+    }
+
+    button {
+        margin-top: 15px;
+        width: 100%;
+        padding: 14px;
+        background: #7f5af0;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #6e48e0;
+    }
+
+    #response {
+        margin-top: 30px;
+        padding: 20px;
+        background: #16161a;
+        border-radius: 15px;
+        box-shadow: 0 0 10px #7f5af040;
+        white-space: pre-wrap;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.3s ease-in-out;
+    }
+
+    #response.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .loader {
+        margin-top: 20px;
+        text-align: center;
+        color: #a3a3a3;
+        font-style: italic;
+        display: none;
+    }
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Arcane-IA</h1>
+    <p>Tu Oráculo Técnico de Ingeniería de Sistemas</p>
+
+    <textarea id="input" placeholder="Describe tu problema técnico o consulta…"></textarea>
+    <button onclick="sendQuestion()">Preguntar</button>
+
+    <div id="loader" class="loader">Arcane está pensando…</div>
+
+    <div id="response"></div>
+
+</div>
+
+<script>
+function sendQuestion() {
+    const question = document.getElementById("input").value;
+    const loader = document.getElementById("loader");
+    const responseBox = document.getElementById("response");
+
+    if (!question.trim()) {
+        responseBox.innerText = "⚠ Escribe una consulta primero.";
+        responseBox.classList.add("show");
+        return;
+    }
+
+    loader.style.display = "block";
+    responseBox.innerText = "";
+    responseBox.classList.remove("show");
+
+    fetch("http://127.0.0.1:8000/ask", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ question }),
+    })
+        .then(res => res.json())
+        .then(data => {
+            loader.style.display = "none";
+            responseBox.innerText = data.answer;
+            responseBox.classList.add("show");
+        })
+        .catch(error => {
+            loader.style.display = "none";
+            responseBox.innerText = "❌ Error al conectar con Arcane.";
+            responseBox.classList.add("show");
+        });
+}
+</script>
+
+</body>
+</html>
